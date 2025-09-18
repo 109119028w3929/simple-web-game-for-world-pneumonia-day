@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Your Breath - Pneumonia Awareness</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        .lungs {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 40px auto;
+        }
+
+        .trachea {
+            width: 40px;
+            height: 80px;
+            background: #b0bec5;
+            border-radius: 20px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bronchi {
+            width: 14px;
+            height: 50px;
+            background: #90a4ae;
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%) rotate(30deg);
+            transform-origin: top;
+            border-radius: 8px;
+        }
+
+        .bronchi.right {
+            transform: translateX(-50%) rotate(-30deg);
+        }
+
+        .lung {
+            width: 110px;
+            height: 160px;
+            background: radial-gradient(circle at 30% 30%, #f8bbd0, #ec407a);
+            border-radius: 60% 60% 70% 70%;
+            position: absolute;
+            top: 100px;
+            transition: transform 0.2s ease-out;
+        }
+
+        .lung.left {
+            left: 20px;
+            transform-origin: right center;
+        }
+
+        .lung.right {
+            right: 20px;
+            transform-origin: left center;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #d32f2f;
+            display: none;
+        }
+
+        #score {
+            margin-top: 95px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .instruction {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🫁 Test Your Breath</h1>
+    <p>Press the <strong>Spacebar</strong> to inflate the lungs.</p>
+
+    <div class="lungs">
+        <div class="trachea"></div>
+        <div class="bronchi left"></div>
+        <div class="bronchi right"></div>
+        <div class="lung left" id="leftLung"></div>
+        <div class="lung right" id="rightLung"></div>
+    </div>
+
+    <div id="score">Breaths Taken: 0</div>
+    <p class="instruction">(It will get harder to breathe as you go...)</p>
+
+    <div id="message">❌ Don’t let pneumonia steal your breath – protect your lungs!</div>
+
+    <script>
+        let breaths = 0;
+        let lungSize = 1;
+        let difficulty = 1;
+
+        const leftLung = document.getElementById("leftLung");
+        const rightLung = document.getElementById("rightLung");
+        const score = document.getElementById("score");
+        const message = document.getElementById("message");
+
+        document.body.addEventListener("keydown", (e) => {
+            if (e.code === "Space") {
+                breaths++;
+
+                // Inflate less with higher difficulty
+                if (difficulty < 3) {
+                    lungSize += 0.1 / difficulty;
+                }
+
+                // Increase difficulty after more breaths
+                if (breaths === 5) difficulty = 1.5;
+                if (breaths === 10) difficulty = 2;
+                if (breaths === 15) difficulty = 3;
+
+                // Scale lungs
+                leftLung.style.transform = `scale(${lungSize})`;
+                rightLung.style.transform = `scale(${lungSize})`;
+
+                score.textContent = `Breaths Taken: ${breaths}`;
+
+                // End game
+                if (breaths >= 20) {
+                    message.style.display = "block";
+                    document.body.removeEventListener("keydown", arguments.callee);
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
